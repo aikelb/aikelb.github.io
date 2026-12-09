@@ -4,20 +4,20 @@
   "description": "Personal portfolio of Aitor Lozano, built with 11ty (based on the Elva starter theme)",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.24.0",
+  "packageManager": "bun@1.4.4",
   "engines": {
-    "node": ">=22.12"
+    "bun": ">=1.4.4"
   },
   "scripts": {
-    "build": "pnpm run clean && eleventy",
-    "build:prod": "export NODE_ENV=production && pnpm run clean && eleventy",
-    "build:stage": "export NODE_ENV=staging && pnpm run clean && eleventy",
-    "dev": "eleventy --watch --serve --incremental",
-    "start": "pnpm run clean && eleventy --serve",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "debug": "DEBUG=Eleventy* pnpm run dev",
-    "benchmark": "DEBUG=Eleventy:Benchmark* pnpm run build:prod",
-    "test": "vitest run"
+    "build": "bun run clean && bun --bun eleventy",
+    "build:prod": "NODE_ENV=production bun run clean && NODE_ENV=production bun --bun eleventy",
+    "build:stage": "NODE_ENV=staging bun run clean && NODE_ENV=staging bun --bun eleventy",
+    "dev": "bun --bun eleventy --watch --serve --incremental",
+    "start": "bun run clean && bun --bun eleventy --serve",
+    "clean": "bun -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "debug": "DEBUG=Eleventy* bun run dev",
+    "benchmark": "DEBUG=Eleventy:Benchmark* bun run build:prod",
+    "test": "bun --bun vitest run --exclude '.baseline-check/**' --exclude '.bun-cache/**'"
   },
   "bugs": {
     "url": "https://github.com/aikelb/elva/issues"
@@ -54,7 +54,7 @@
     "eleventy-plugin-embed-everything": "^1.21.2",
     "html-minifier-terser": "^7.2.0",
     "lightningcss": "^1.33.0",
-    "markdown-it": "^15.0.2",
+    "markdown-it": "^15.0.3",
     "markdown-it-anchor": "^10.0.0",
     "markdown-it-attrs": "^5.0.1",
     "markdown-it-image-figures": "^2.1.1",
@@ -65,10 +65,20 @@
     "markdown-it-table-of-contents": "^1.2.0",
     "mime-types": "^3.0.2",
     "nunjucks": "^3.2.4",
-    "terser": "^5.51.2"
+    "terser": "^5.51.3"
   },
   "devDependencies": {
-    "node-html-to-image": "^6.2.0",
     "vitest": "^5.0.4"
-  }
+  },
+  "overrides": {
+    "handlebars": "^4.7.10",
+    "markdown-it@14": "^14.3.3",
+    "terser": "^5.51.3",
+    "undici": "^7.30.1",
+    "ws": "^8.23.0"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "sharp"
+  ]
 }

@@ -39,7 +39,6 @@ Features include:
 ### Other things
 
 * [Front Matter CMS](https://frontmatter.codes/)
-* Open graph image generation from within Front Matter CMS (dev server must be running)
 * Draft support
 * [Syntax highlighting](https://www.11ty.dev/docs/plugins/syntaxhighlight/)
 * [Simplified embeds for YouTube, Vimeo etc](https://github.com/gfscott/eleventy-plugin-embed-everything)
@@ -85,22 +84,28 @@ git clone https://github.com/scottsweb/elva.git .
 Install dependencies:
 
 ```
-npm install
+bun install
 ```
 
 Run Eleventy for site development. View the site at `http://localhost:8080`:
 
 ```
-npm run dev
+bun run dev
 ```
 
 Generate a production-ready build to the `dist` folder:
 
 ```
-npm run build:prod
+bun run build:prod
 ```
 
-You can set the environment variable `NODE_ENV=production` in your hosting control panel too and use `npm run build` as before.
+This site uses Bun for its package manager and runtime. Run `bun run test` for the test suite. Production builds use `NODE_ENV=production`.
+
+GitHub Actions runs tests and a production build on pull requests and pushes to `main`.
+Renovate is configured to propose grouped non-major dependency updates; the Renovate
+GitHub app must be installed for this repository for it to run. The monthly
+**Check Elva release** workflow records the latest upstream release and its notes
+in its Actions run summary; it does not automatically change the site.
 
 To use [Front Matter CMS](https://frontmatter.codes/), install [VSCodium](https://vscodium.com/) or [Visual Studio Code](https://code.visualstudio.com/) and enable the extension (if it doesn't enable automatically). It will open each time you launch your project.
 
@@ -112,7 +117,6 @@ To use [Front Matter CMS](https://frontmatter.codes/), install [VSCodium](https:
 - [ ] Configure your sites navigation in `/content/_data/navigation.js`
 - [ ] Set your own default images, icons and favicon by replacing the images in `/content/assets/img/` 
 - [ ] Add your content — it's easiest to do this with Front Matter CMS which exposes [all front matter](https://elva.scott.ee/en/writing/frontmatter/) in the UI
-- [ ] Setup a custom template for your open graph images (`.frontmatter/scripts/opengraph-template.html`)
 - [ ] Design your site by customising the CSS (`/themes/default/css/`), layouts (`/themes/default/_layouts/`) and includes (`/theme/default/_includes/`)... or duplicate the default theme and set the theme variable in `.eleventy.js` (~ line 72) to the name of your new themes folder.
 
 ### Optional
