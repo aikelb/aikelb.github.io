@@ -102,8 +102,9 @@ bun run build:prod
 This site uses Bun for its package manager and runtime. Run `bun run test` for the test suite. Production builds use `NODE_ENV=production`.
 
 GitHub Actions runs tests and a production build on pull requests and pushes to `main`.
-Renovate is configured to propose grouped non-major dependency updates; the Renovate
-GitHub app must be installed for this repository for it to run. The monthly
+GitHub Dependabot proposes weekly Bun and GitHub Actions updates, grouping non-major
+Bun updates. GitHub does not currently support Bun security-update pull requests,
+so a daily `bun audit` workflow flags known vulnerabilities separately. The monthly
 **Check Elva release** workflow records the latest upstream release and its notes
 in its Actions run summary; it does not automatically change the site.
 
