@@ -11,8 +11,8 @@ layout: base
             </li>
             {%- if not slides %}<li class="meta-reading-time">{{ content | readingTime }}</li>{% endif %}
             {%- for tag in tags | filterPrivateTags %}
-	        {%- set tagUrl %}/{{ lang }}/tag/{{ tag | slugify }}/{% endset %}
-	        <li class="meta-tag"><a href="{{ tagUrl | default_locale_url }}">{{ tag }}</a>{%- if not loop.last %}, {% endif %}</li>
+	        {%- set tagUrl %}/tag/{{ tag | slugify }}/{% endset %}
+	        <li class="meta-tag"><a href="{{ tagUrl }}">{{ tag }}</a>{%- if not loop.last %}, {% endif %}</li>
 	        {%- endfor %}
         </ul>
     </header>

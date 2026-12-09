@@ -8,16 +8,15 @@
     addAllPagesToCollections: true,
     before: function(paginationData, fullData) {
       return paginationData.filter(collectionTag => {
-        let taggedInLanguage = fullData.collections[collectionTag].filter(item => item.page.lang === fullData.lang);
         // skip private tags, Eleventy's built-in "all" and the tag pages' own collections
         let isInternal = collectionTag === 'all' || collectionTag === 'tag' || collectionTag.startsWith('tag-');
-        return taggedInLanguage.length > 0 && !collectionTag.startsWith('_') && !isInternal;
+        return fullData.collections[collectionTag].length > 0 && !collectionTag.startsWith('_') && !isInternal;
       });
     }
   },
   eleventyComputed: {
     title: "{{ 'tags.tagged' | translate }} “{{ tag }}”",
-    permalink: "{{ ('/' + lang + '/tag/' + (tag | slugify) + '/') | default_locale_url }}",
+    permalink: "/tag/{{ tag | slugify }}/",
     tags: function(data) { return ['tag', `tag-${this.slugify(data.tag)}`]; },
     seo: {
       changeFrequency: 'weekly',

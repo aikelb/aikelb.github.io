@@ -4,13 +4,13 @@
 
 * Status: ✅ Active
 * Contributors: [@scott](https://toot.scott.ee/@scott)
-* Description: A multilingual, clean, green 11ty starter theme.
+* Description: A personal site based on the elva 11ty starter theme.
 * Author: [Scott Evans](https://scott.ee)
 * Author URI: [https://scott.ee](https://scott.ee)
 
 ## About
 
-A multilingual, clean, green, [11ty starter theme](https://www.11ty.dev/docs/starter/). elva provides solid foundations for your next web project and a built in CMS ([Front Matter CMS](https://frontmatter.codes/)) for managing content. [Try the demo!](https://elva.scott.ee/)
+This English-language personal site is based on the [elva 11ty starter theme](https://github.com/scottsweb/elva) and uses [Front Matter CMS](https://frontmatter.codes/) for managing content.
 
 Features include:
 
@@ -22,7 +22,6 @@ Features include:
 
 ### Accessibility things
 
-* [Multilingual](https://www.11ty.dev/docs/plugins/i18n/)
 * Dark / light mode
 * Skip link and ARIA hints
 
@@ -49,14 +48,10 @@ Features include:
 ### Still to come:
 
 - [x] [Critical CSS](https://github.com/11ty/eleventy-plugin-bundle) or per collection or per page CSS ([1](https://www.silvestar.codes/articles/extracting-and-using-critical-css-on-my-eleventy-site/))
-- [ ] Fix: Make the random filter choose the same article for both languages
 - [ ] Accessible tooltip component
-- [ ] Markdown-It — [Support multilingual quote styles](https://github.com/markdown-it/markdown-it#init-with-presets-and-options)
 - [ ] Images — Size presets (full width, half etc that set the sizes attribute automatically)
 - [x] [Support markdown style images](https://nhoizey.github.io/eleventy-plugin-images-responsiver/) ([1](https://www.11ty.dev/docs/plugins/image/#eleventy-transform))
 - [ ] Profile verification / .well-known support for the Fediverse and Nostr ([1](https://implicit.computer/blog/activitypub-1/))
-- [ ] [Language redirect based on browser setting](https://gitlab.com/florent_tassy/polyglot-tech-blog/-/blob/main/src/js/redirect.js) ([1](https://github.com/madrilene/eleventy-i18n/blob/main/netlify.toml))
-- [ ] Cleaner language selector and default language (that sets homepage)
 - [ ] Pagination examples
 - [x] Allow for variable subsitution in translations e.g. `Hello, {{name}}` (still needs to handle plurals!)
 - [ ] Front Matter CMS — Fix previews when customising the post/page slug ([1](https://frontmatter.codes/docs/content-creation/placeholders#example-1), [2](https://frontmatter.codes/docs/custom-actions#content-script))
@@ -64,7 +59,6 @@ Features include:
 - [ ] Front Matter CMS — [More helpful scripts](https://frontmatter.codes/docs/custom-actions#creating-a-media-script)
 - [ ] Front Matter CMS — Tagging and categories
 - [ ] [twtxt feeds](https://indieweb.org/twtxt) ([1](https://twtxt.readthedocs.io))
-- [ ] CLI tool for managing languages (and possibly importing content)
 
 ## Getting Started
 
@@ -78,7 +72,7 @@ cd my-site-name
 Clone this repository:
 
 ```
-git clone https://github.com/scottsweb/elva.git .
+git clone https://github.com/aikelb/aikelb.github.io.git .
 ```
 
 Install dependencies:
@@ -96,12 +90,13 @@ bun run dev
 Generate a production-ready build to the `dist` folder:
 
 ```
-bun run build:prod
+URL=https://aitorlozano.com bun run build:prod
+URL=https://aitorlozano.com bun run test:site
 ```
 
-This site uses Bun for its package manager and runtime. Run `bun run test` for the test suite. Production builds use `NODE_ENV=production`.
+Run `bun run test` for the unit tests. Use the same `URL` for the build and site check; both default to `http://localhost:8080` for local builds.
 
-GitHub Actions runs tests and a production build on pull requests and pushes to `main`.
+GitHub Actions runs tests, a production build, and the generated-site check on pull requests and before publishing to GitHub Pages.
 GitHub Dependabot proposes weekly Bun and GitHub Actions updates, grouping non-major
 Bun updates. GitHub does not currently support Bun security-update pull requests,
 so a daily `bun audit` workflow flags known vulnerabilities separately. The monthly
@@ -114,7 +109,6 @@ To use [Front Matter CMS](https://frontmatter.codes/), install [VSCodium](https:
 
 - [ ] In `.eleventy.js` you'll see some dynamic settings for `url`, `isProduction` and `isStaging` (under `Global Settings`). Make sure these environment variables are set in staging and production and tweak as necessary
 - [ ] Configure your sites settings in `/content/_data/settings.json` or in Front Matter CMS (under Data)
-- [ ] Add your chosen languages ([the demo site will soon guide you through this](https://elva.scott.ee/en/writing/adding-additional-languages/))
 - [ ] Configure your sites navigation in `/content/_data/navigation.js`
 - [ ] Set your own default images, icons and favicon by replacing the images in `/content/assets/img/` 
 - [ ] Add your content — it's easiest to do this with Front Matter CMS which exposes [all front matter](https://elva.scott.ee/en/writing/frontmatter/) in the UI

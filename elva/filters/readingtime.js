@@ -21,10 +21,10 @@ export default function(text) {
     // calculate the reading time
     var readingTime = Math.round(count / speed);
     if (readingTime === 0) {
-    	return this.ctx.translations[this.page.lang || this.ctx.lang].readingTime.underMinute;
+        return this.ctx.translations.readingTime.underMinute;
     } else if (readingTime === 1) {
-    	return this.ctx.translations[this.page.lang || this.ctx.lang].readingTime.minute;
+        return this.ctx.translations.readingTime.minute;
     } else {
-    	return nunjucks.renderString(this.ctx.translations[this.page.lang || this.ctx.lang].readingTime.other, { minutes: readingTime});
+        return nunjucks.renderString(this.ctx.translations.readingTime.other, { minutes: readingTime});
     }
 };

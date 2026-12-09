@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ locales[page.lang].locale or page.lang }}" dir="{{ locales[page.lang].dir or 'ltr' }}" x-data :data-theme="$store.elva.theme">
+<html lang="en-gb" dir="ltr" x-data :data-theme="$store.elva.theme">
     <head>
         {%- set t = ((seo.title or title) + ' ' + settings.meta.separator + ' ' + ('meta.title' | translate) if (seo.title or title) else ('meta.title' | translate)) %}
         {%- set d = (seo.description | striptags | truncate(140, false, '…')) or ('meta.description' | translate) %}
@@ -18,8 +18,7 @@
 
         <!-- canonical / alternates -->
         <link rel="canonical" href="{{ u }}">
-        <link rel="alternate" hreflang="{{ page.lang }}" href="{{ u }}">
-        {% for link in page.url | locale_links | fix_locale_links %}<link rel="alternate" hreflang="{{ link.lang }}" href="{{ settings.url }}{{ link.url }}">{% endfor %}
+        <link rel="alternate" hreflang="en" href="{{ u }}">
 
         <!-- open graph -->
         <meta property="og:site_name" content="{{ 'meta.title' | translate }}">
@@ -30,7 +29,7 @@
         <meta property="og:logo" content="{{ "/assets/img/icon-192.png" | htmlBaseUrl(settings.url) | cdnify }}">
         <meta property="og:image" content="{{ i | cdnify }}">
         <meta property="og:image:alt" content="{{ ia }}">
-        <meta property="og:locale" content="{{ locales[page.lang].locale or page.lang }}">
+        <meta property="og:locale" content="en-gb">
 
         <!-- icons -->
         <link rel="icon" href="{{ "/favicon.ico" | htmlBaseUrl(settings.url) }}" sizes="any">
@@ -48,9 +47,9 @@
 	    <link rel="stylesheet" href="{% getBundleFileUrl 'css', 'defer' %}?v={% version %}" fetchpriority="low">
 
         <!-- feeds -->
-        <link rel="alternate" href="{{ "/feed/feed.xml" | locale_url | htmlBaseUrl(settings.url) }}" type="application/atom+xml" title="{{ 'meta.rssTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
-		<link rel="alternate" href="{{ "/feed/feed.json" | locale_url | htmlBaseUrl(settings.url) }}" type="application/json" title="{{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
-        {% if blogroll | length %}<link rel="blogroll"  href="{{ "/feed/blogroll.xml" | locale_url | htmlBaseUrl(settings.url) }}" type="text/xml" title="{{ 'meta.blogrollTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">{% endif %}
+        <link rel="alternate" href="{{ "/feed/feed.xml" | htmlBaseUrl(settings.url) }}" type="application/atom+xml" title="{{ 'meta.rssTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
+        <link rel="alternate" href="{{ "/feed/feed.json" | htmlBaseUrl(settings.url) }}" type="application/json" title="{{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
+        {% if blogroll | length %}<link rel="blogroll"  href="{{ "/feed/blogroll.xml" | htmlBaseUrl(settings.url) }}" type="text/xml" title="{{ 'meta.blogrollTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">{% endif %}
 
         <!-- fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +62,7 @@
 
         <!-- everything else -->
         <meta name="generator" content="{{ eleventy.generator }}">
-        <link rel="manifest" href="{{ "/site.webmanifest" | locale_url | htmlBaseUrl(settings.url) }}">
+        <link rel="manifest" href="{{ "/site.webmanifest" | htmlBaseUrl(settings.url) }}">
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ settings.themeColorLight }}">
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ settings.themeColorDark }}">
         {% if settings.isStaging or seo.noIndex %}<meta name="robots" content="noindex, nofollow">{% endif %}

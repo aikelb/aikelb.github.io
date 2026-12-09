@@ -16,7 +16,7 @@ layout: base
         <span class="filter-sep" aria-hidden="true">·</span>
         <button type="button" class="filter-tab" :class="{ 'filter-tab--active': notesFilter === 'tool' }" @click="notesFilter = 'tool'">[Tools]</button>
     </header>
-    {% set postslist = collections._posts | languageFilter | sortBy('date', true) %}
+    {% set postslist = collections._posts | sortBy('date', true) %}
     <ul class="postlist">
         {% include "posts.njk" %}
     </ul>

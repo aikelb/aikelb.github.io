@@ -17,7 +17,8 @@
     "clean": "bun -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "debug": "DEBUG=Eleventy* bun run dev",
     "benchmark": "DEBUG=Eleventy:Benchmark* bun run build:prod",
-    "test": "bun --bun vitest run --exclude '.baseline-check/**' --exclude '.bun-cache/**'"
+    "test": "bun --bun vitest run --exclude '.baseline-check/**' --exclude '.bun-cache/**'",
+    "test:site": "bun scripts/check-site.js"
   },
   "bugs": {
     "url": "https://github.com/aikelb/elva/issues"

@@ -11,12 +11,18 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      URL: https://aitorlozano.com
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      - run: bun install --frozen-lockfile --production
+      - run: bun install --frozen-lockfile
+      - run: bun run test
       - name: Cache Eleventy image cache
         uses: actions/cache@v6
         with:
@@ -24,8 +30,7 @@ jobs:
           key: eleventy-img-cache-${{ hashFiles('bun.lock') }}
       - uses: actions/configure-pages@v6
       - run: bun run build:prod
-        env:
-          URL: https://aitorlozano.com
+      - run: bun run test:site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist

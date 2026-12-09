@@ -1,5 +1,4 @@
 export default {
-    en: {
         meta: {
             title: 'Aitor Lozano',
             rssTitle: 'RSS Feed',
@@ -29,5 +28,4 @@ export default {
         light: 'Light',
         lightDarkToggle: 'Toggle dark/light theme',
         footer: 'The year is {{ year }}.'
-    }
 }

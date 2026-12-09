@@ -2,7 +2,7 @@
 
 // Imports --------------------------------------------
 
-import { EleventyI18nPlugin, EleventyHtmlBasePlugin, EleventyRenderPlugin, IdAttributePlugin } from '@11ty/eleventy';
+import { EleventyHtmlBasePlugin, EleventyRenderPlugin, IdAttributePlugin } from '@11ty/eleventy';
 import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 import fs from 'fs';
 import markdownItAttrs from 'markdown-it-attrs';
@@ -44,9 +44,6 @@ import base64 from './elva/filters/base64.js';
 import cdnify from './elva/filters/cdnify.js';
 import { formatDate } from './elva/filters/dates.js';
 import filterPrivateTags from './elva/filters/filterprivatetags.js';
-import languageFilter from './elva/filters/language.js';
-import fixLocaleLinks from './elva/filters/fixlocalelinks.js';
-import defaultLocaleURL from './elva/filters/defaultlocaleurl.js';
 import mimetype from './elva/filters/mimetype.js';
 import random from './elva/filters/random.js';
 import readingTime from './elva/filters/readingtime.js';
@@ -54,9 +51,6 @@ import sortBy from './elva/filters/sortby.js';
 import translate from './elva/filters/translate.js';
 import tagged from './elva/filters/tagged.js';
 import where from './elva/filters/where.js';
-
-// Languages
-import locales from './content/_data/locales.json' with { type: 'json' }
 
 // 11ty -----------------------------------------------
 
@@ -105,13 +99,11 @@ export default async function(eleventyConfig) {
     const manifestTemplate = fs.readFileSync(path.resolve('elva/templates/', 'manifest.njk'), 'utf-8');
     const blogrollXMLTemplate = fs.readFileSync(path.resolve('elva/templates/', 'blogroll.xml.njk'), 'utf-8');
 
-    for (let [key, locale] of Object.entries(locales)) {
-        eleventyConfig.addTemplate(key + '-feed.xml.njk', feedTemplate, { lang: key });
-        eleventyConfig.addTemplate(key + '-feed.xsl.njk', feedXSLTemplate, { lang: key });
-        eleventyConfig.addTemplate(key + '-feed.json.njk', feedJSONTemplate, { lang: key });
-        eleventyConfig.addTemplate(key + '-manifest.njk', manifestTemplate, { lang: key });
-        eleventyConfig.addTemplate(key + '-blogroll.xml.njk', blogrollXMLTemplate, { lang: key });
-    }
+    eleventyConfig.addTemplate('feed.xml.njk', feedTemplate);
+    eleventyConfig.addTemplate('feed.xsl.njk', feedXSLTemplate);
+    eleventyConfig.addTemplate('feed.json.njk', feedJSONTemplate);
+    eleventyConfig.addTemplate('manifest.njk', manifestTemplate);
+    eleventyConfig.addTemplate('blogroll.xml.njk', blogrollXMLTemplate);
     
     // Plugins ----------------------------------------
 
@@ -123,7 +115,6 @@ export default async function(eleventyConfig) {
     eleventyConfig.addPlugin(pluginDescriptions);
     eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
     eleventyConfig.addPlugin(EleventyRenderPlugin);
-    eleventyConfig.addPlugin(EleventyI18nPlugin, { defaultLanguage: 'en', errorMode: 'never'});
     eleventyConfig.addPlugin(IdAttributePlugin);
     eleventyConfig.addPlugin(pluginSyntaxHighlight);
     eleventyConfig.addPlugin(pluginEmbedEverything, pluginEmbedEverythingConfig);
@@ -146,9 +137,6 @@ export default async function(eleventyConfig) {
     eleventyConfig.addFilter('cdnify', cdnify);
     eleventyConfig.addFilter('filterPrivateTags', filterPrivateTags);
     eleventyConfig.addFilter('formatDate', formatDate);
-    eleventyConfig.addFilter('languageFilter', languageFilter);
-    eleventyConfig.addFilter('fix_locale_links', fixLocaleLinks);
-    eleventyConfig.addFilter('default_locale_url', defaultLocaleURL);
     eleventyConfig.addFilter('mimetype', mimetype);
     eleventyConfig.addFilter('random', random);
     eleventyConfig.addFilter('readingTime', readingTime);
