@@ -1,14 +1,15 @@
 ---
-permalink: /feed/feed.json
+eleventyComputed:
+  permalink: "{{ ('/' + lang + '/feed/' + feedSlug + '.json') | defaultlocaleurl }}"
 eleventyExcludeFromCollections: true
 seo:
   excludeFromSitemap: true
 ---
 {
     "version": "https://jsonfeed.org/version/1.1",
-    "title": "{{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}",
+    "title": "{% if label %}{{ label }} {{ settings.meta.separator }} {% endif %}{{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}",
     "description": "{{ 'meta.description' | translate }}",
-    "language": "en",
+    "language": "{{ lang }}",
     "home_page_url": "{{ "/" | htmlBaseUrl(settings.url) }}",
     "feed_url": "{{ permalink | htmlBaseUrl(settings.url) }}",
     "icon": "{{ "/assets/img/icon-512.png" | htmlBaseUrl(settings.url) | cdnify }}",
@@ -20,7 +21,7 @@ seo:
         }
     ],
     "items": [
-        {%- for post in collections._posts | reverse %}
+        {%- for post in collections[collectionTag] | languageFilter(lang) | reverse %}
         {%- set absolutePostUrl = post.url | htmlBaseUrl(settings.url) %}
         {%- set image = (post.data.thumbnail or settings.meta.opengraphDefaultImage) | htmlBaseUrl(settings.url) | cdnify %}
         {
@@ -30,8 +31,8 @@ seo:
             "image": "{{ image | cdnify }}",
             "content_html": {% if post.templateContent %}{{ post.templateContent | renderTransforms | htmlToAbsoluteUrls(absolutePostUrl) | dump | safe }}{% else %}""{% endif %},
             "date_published": "{{ post.date | dateToRfc3339 }}",
-            "language": "en",
-            "tags": [{% set comma = joiner(",") %}{% for tag in post.data.tags | filterPrivateTags %}{{ comma() }}"{{ tag }}"{% endfor %}]
+            "language": "{{ post.page.lang }}",
+            "tags": [{% set comma = joiner(",") %}{% for tag in post.data.tags | filterprivatetags %}{{ comma() }}"{{ tag }}"{% endfor %}]
         }
         {%- if not loop.last %},{% endif %}
         {%- endfor %}

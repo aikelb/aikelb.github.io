@@ -1,195 +1,73 @@
-// @param {import("@11ty/eleventy/src/UserConfig")} eleventyConfig 
+// @param {import("@11ty/eleventy/src/UserConfig")} eleventyConfig
 
 // Imports --------------------------------------------
 
-import { EleventyHtmlBasePlugin, EleventyRenderPlugin, IdAttributePlugin } from '@11ty/eleventy';
-import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
-import fs from 'fs';
-import markdownItAttrs from 'markdown-it-attrs';
-import markdownIt from 'markdown-it';
-import markdownItIns from 'markdown-it-ins';
-import markdownItMark from 'markdown-it-mark';
-import markdownItSub from 'markdown-it-sub';
-import markdownItSup from 'markdown-it-sup';
-import markdownItAnchor from 'markdown-it-anchor';
-import markdownItToc from 'markdown-it-table-of-contents';
-import markdownItImageFigures from 'markdown-it-image-figures';
-import path from 'path';
-import pluginRSS from '@11ty/eleventy-plugin-rss';
-import pluginSyntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
-import pluginEmbedEverything from 'eleventy-plugin-embed-everything';
-import slugify from '@sindresorhus/slugify';
-
-// Local ---------------------------------------------
-
-// Plugins
-import pluginDrafts from './elva/plugins/drafts.js';
-import pluginDescriptions from './elva/plugins/seodescriptions.js';
-import pluginCSS from './elva/plugins/css.js';
-import pluginJS from './elva/plugins/js.js';
-import pluginSVG from './elva/plugins/svg.js';
-
-// Plugin Configs
-import pluginEmbedEverythingConfig from './elva/config/embeds.js';
-import pluginImageTransformConfig from './elva/config/images.js';
-
-// Transforms
-import transformHTML from './elva/transforms/html.js';
-
-// Shortcodes
-import image from './elva/shortcodes/image.js';
-
-// Filters
-import base64 from './elva/filters/base64.js';
-import cdnify from './elva/filters/cdnify.js';
-import { formatDate } from './elva/filters/dates.js';
-import filterPrivateTags from './elva/filters/filterprivatetags.js';
-import mimetype from './elva/filters/mimetype.js';
-import random from './elva/filters/random.js';
-import readingTime from './elva/filters/readingtime.js';
-import sortBy from './elva/filters/sortby.js';
-import translate from './elva/filters/translate.js';
-import tagged from './elva/filters/tagged.js';
-import where from './elva/filters/where.js';
+import elva from 'elva-plugin';
+import settings from './content/_data/settings.json' with { type: 'json' };
 
 // 11ty -----------------------------------------------
 
-export default async function(eleventyConfig) {
+export default async function (eleventyConfig) {
 
-    // Global Settings --------------------------------
+	// Computed Settings ------------------------------
 
-    const theme = 'default';
+	eleventyConfig.addGlobalData('settings', {
+		// these get merged with content/_data/settings.json by elva-plugin
+		url: process.env.URL || process.env.CF_PAGES_URL || 'http://localhost:8080',
+		isProduction: process.env.NODE_ENV === 'production',
+		isStaging:
+			(process.env.URL && process.env.URL.includes('github.io')) ||
+			(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main') ||
+			process.env.NODE_ENV === 'staging' ||
+			(process.env.ELEVENTY_RUN_MODE && process.env.ELEVENTY_RUN_MODE !== 'build') ||
+			false
+	});
 
-    eleventyConfig.addGlobalData('settings', {
-        // these get merged with content/_data/settings.js
-        url: process.env.URL || process.env.CF_PAGES_URL || 'http://localhost:8080',
-        isProduction: process.env.NODE_ENV === 'production',
-        isStaging: (process.env.URL && process.env.URL.includes('github.io')) || (process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main') || (process.env.ELEVENTY_RUN_MODE && process.env.ELEVENTY_RUN_MODE !== 'build') || false,
-        year: new Date().getFullYear(),
-        theme
-    });
+	// Layout Aliases -----------------------------------
 
-    // Watch Targets ----------------------------------
+	eleventyConfig.addLayoutAlias('base', 'base.njk');
+	eleventyConfig.addLayoutAlias('home', 'home.njk');
+	eleventyConfig.addLayoutAlias('page', 'page.njk');
+	eleventyConfig.addLayoutAlias('post', 'post.njk');
+	eleventyConfig.addLayoutAlias('posts', 'posts.njk');
+	eleventyConfig.addLayoutAlias('tag', 'tag.njk');
 
-    eleventyConfig.setUseGitIgnore(false);
-    eleventyConfig.addWatchTarget('./content/assets');
-    eleventyConfig.addWatchTarget('./themes/**/*.{css,js}');
-    eleventyConfig.addWatchTarget('./elva/templates/*', { resetConfig: true });
+	// Filters ----------------------------------------
 
-    // Layouts ----------------------------------------
+	// settings arrays arrive duplicated after Eleventy's _data/globalData merge
+	eleventyConfig.addFilter('unique', (arr) => (Array.isArray(arr) ? [...new Set(arr)] : arr));
 
-    eleventyConfig.addLayoutAlias('base', 'base.njk');
-    eleventyConfig.addLayoutAlias('home', 'home.njk');
-    eleventyConfig.addLayoutAlias('page', 'page.njk');
-    eleventyConfig.addLayoutAlias('post', 'post.njk');
-    eleventyConfig.addLayoutAlias('posts', 'posts.njk');
-    eleventyConfig.addLayoutAlias('tag', 'tag.njk');
+	// Plugins ----------------------------------------
 
-    // Virtual Templates ------------------------------
+	await eleventyConfig.addPlugin(elva);
 
-    const robotsTemplate = fs.readFileSync(path.resolve('elva/templates/', 'robots.njk'), 'utf-8');
-    const sitemapTemplate = fs.readFileSync(path.resolve('elva/templates/', 'sitemap.njk'), 'utf-8');
+	// Watch Targets ----------------------------------
 
-    eleventyConfig.addTemplate('robots.njk', robotsTemplate);
-    eleventyConfig.addTemplate('sitemap.njk', sitemapTemplate);
+	eleventyConfig.addWatchTarget('./content/assets');
+	eleventyConfig.addWatchTarget('./themes/**/*.{css,js}');
 
-    const feedTemplate = fs.readFileSync(path.resolve('elva/templates/', 'feed.xml.njk'), 'utf-8');
-    const feedXSLTemplate = fs.readFileSync(path.resolve('elva/templates/', 'feed.xsl.njk'), 'utf-8');
-    const feedJSONTemplate = fs.readFileSync(path.resolve('elva/templates/', 'feed.json.njk'), 'utf-8');
-    const manifestTemplate = fs.readFileSync(path.resolve('elva/templates/', 'manifest.njk'), 'utf-8');
-    const blogrollXMLTemplate = fs.readFileSync(path.resolve('elva/templates/', 'blogroll.xml.njk'), 'utf-8');
+	// Passthrough -------------------------------------
 
-    eleventyConfig.addTemplate('feed.xml.njk', feedTemplate);
-    eleventyConfig.addTemplate('feed.xsl.njk', feedXSLTemplate);
-    eleventyConfig.addTemplate('feed.json.njk', feedJSONTemplate);
-    eleventyConfig.addTemplate('manifest.njk', manifestTemplate);
-    eleventyConfig.addTemplate('blogroll.xml.njk', blogrollXMLTemplate);
-    
-    // Plugins ----------------------------------------
+	eleventyConfig.addPassthroughCopy({ './content/assets/img/favicon.ico': './favicon.ico' });
+	eleventyConfig.addPassthroughCopy({ './content/assets/img': './assets/img' });
+	eleventyConfig.addPassthroughCopy({ [`./themes/${settings.theme}/fonts`]: './assets/fonts' });
+	eleventyConfig.addPassthroughCopy({ './content/assets/files': './assets/files' });
+	eleventyConfig.addPassthroughCopy({ './content/.well-known': './.well-known' });
 
-    eleventyConfig.addPlugin(pluginCSS);
-    eleventyConfig.addPlugin(pluginJS);
-    eleventyConfig.addPlugin(pluginSVG);
-    await eleventyConfig.addPlugin(pluginRSS);
-    eleventyConfig.addPlugin(pluginDrafts);
-    eleventyConfig.addPlugin(pluginDescriptions);
-    eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
-    eleventyConfig.addPlugin(EleventyRenderPlugin);
-    eleventyConfig.addPlugin(IdAttributePlugin);
-    eleventyConfig.addPlugin(pluginSyntaxHighlight);
-    eleventyConfig.addPlugin(pluginEmbedEverything, pluginEmbedEverythingConfig);
-    eleventyConfig.addPlugin(eleventyImageTransformPlugin, pluginImageTransformConfig(eleventyConfig));
+	return {
+		markdownTemplateEngine: 'njk',
+		htmlTemplateEngine: 'njk',
+		dataTemplateEngine: 'njk',
 
-    // Transforms -------------------------------------
+		// if your site deploys to a subdirectory, change `pathPrefix`
+		pathPrefix: '/',
 
-    eleventyConfig.addPlugin(transformHTML);
-
-    // Shortcodes -------------------------------------
-
-    eleventyConfig.addShortcode('version', () => `${+ new Date()}`);
-    eleventyConfig.addShortcode('year', () => `${eleventyConfig.globalData.settings.year}`);
-    eleventyConfig.addShortcode('build', () => `${new Date().toISOString().split('T')[0]}`);
-    eleventyConfig.addShortcode('image', image);
-
-    // Filters ----------------------------------------
-
-    eleventyConfig.addFilter('base64', base64);
-    eleventyConfig.addFilter('cdnify', cdnify);
-    eleventyConfig.addFilter('filterPrivateTags', filterPrivateTags);
-    eleventyConfig.addFilter('formatDate', formatDate);
-    eleventyConfig.addFilter('mimetype', mimetype);
-    eleventyConfig.addFilter('random', random);
-    eleventyConfig.addFilter('readingTime', readingTime);
-    eleventyConfig.addFilter('translate', translate);
-    eleventyConfig.addFilter('sortBy', sortBy);
-    eleventyConfig.addFilter('tagged', tagged);
-    eleventyConfig.addFilter('where', where);
-
-    // Passthrough -------------------------------------
-
-    eleventyConfig.addPassthroughCopy({'./content/assets/img/favicon.ico': './favicon.ico'});
-    eleventyConfig.addPassthroughCopy({'./content/assets/img': './assets/img'});
-    eleventyConfig.addPassthroughCopy({[`./themes/${theme}/fonts`]: './assets/fonts'});
-    eleventyConfig.addPassthroughCopy({'./content/assets/files': './assets/files'});
-    eleventyConfig.addPassthroughCopy({'./content/.well-known': './.well-known'});
-
-    // Markdown ----------------------------------------
-
-    eleventyConfig.setLibrary('md', markdownIt({
-        html: true,
-        linkify: true,
-        typographer: true
-    }));
-
-    eleventyConfig.amendLibrary('md', (mdLib) => {
-        mdLib.use(markdownItIns);
-        mdLib.use(markdownItMark);
-        mdLib.use(markdownItSub);
-        mdLib.use(markdownItSup);
-        mdLib.use(markdownItAnchor, {slugify});
-        mdLib.use(markdownItAttrs);
-        mdLib.use(markdownItImageFigures, { figcaption: true });
-        mdLib.use(markdownItToc, {slugify, includeLevel: [2,3]});
-    });
-
-    // 11ty Settings -----------------------------------
-
-    eleventyConfig.logger.message(`Theme: ${theme}`);
-
-    return {
-        markdownTemplateEngine: 'njk',
-        htmlTemplateEngine: 'njk',
-        dataTemplateEngine: 'njk',
-    
-        // If your site deploys to a subdirectory, change `pathPrefix`
-        pathPrefix: '/',
-
-        dir: {
-            input: 'content',
-            output: 'dist',
-            data: '_data',
-            includes: `../themes/${theme}/_includes`,
-            layouts: `../themes/${theme}/_layouts`
-        }
-    }
+		dir: {
+			input: 'content',
+			output: 'dist',
+			data: '_data',
+			includes: `../themes/${settings.theme}/_includes`,
+			layouts: `../themes/${settings.theme}/_layouts`
+		}
+	};
 }

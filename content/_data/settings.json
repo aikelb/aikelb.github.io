@@ -26,5 +26,9 @@
 		"display": "minimal-ui",
 		"orientation": "portrait-primary",
 		"categories": ["portfolio", "technology"]
-	}
+	},
+	"theme": "default",
+	"toc": [2, 3],
+	"templates": ["robots", "sitemap", "manifest", "blogroll", "feed"],
+	"plugins": ["rss", "render", "anchors", "syntaxhighlight", "embeds", "markdown-ins", "markdown-mark", "markdown-sub", "markdown-sup", "markdown-anchor", "markdown-attrs", "markdown-figures", "markdown-toc"]
 }

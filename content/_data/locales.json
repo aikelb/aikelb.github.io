@@ -1,0 +1,9 @@
+{
+	"en": {
+		"dir": "ltr",
+		"label": "English",
+		"shorthand": "EN",
+		"locale": "en-gb",
+		"default": true
+	}
+}

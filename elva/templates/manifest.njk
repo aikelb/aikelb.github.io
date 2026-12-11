@@ -1,19 +1,20 @@
 ---
-permalink: /site.webmanifest
+eleventyComputed:
+  permalink: "{{ ('/' + lang + '/site.webmanifest') | defaultlocaleurl }}"
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
 {
-	"lang": "en-gb",
-	"dir": "ltr",
+	"lang": "{{ locales[page.lang].locale or page.lang }}",
+	"dir": "{{ locales[page.lang].dir or 'ltr' }}",
 	"short_name": "{{ 'meta.title' | translate }}",
 	"name": "{{ 'meta.title' | translate }}",
 	"description": "{{ 'meta.description' | translate }}",
-	"categories": {{ settings.manifest.categories | dump | safe }},
+	"categories": {{ settings.manifest.categories | unique | dump | safe }},
 	"orientation": "{{ settings.manifest.orientation }}",
 	"scope": "{{ '/' | htmlBaseUrl(settings.url) }}",
 	"id": "/?v={% version %}",
-	"start_url": "{{ '/' | htmlBaseUrl(settings.url) }}",
+	"start_url": "{{ '/' | locale_url | htmlBaseUrl(settings.url) }}",
 	"theme_color": "{{ settings.manifest.themeColor }}",
 	"background_color": "{{ settings.manifest.backgroundColor }}",
 	"display": "{{ settings.manifest.display }}",

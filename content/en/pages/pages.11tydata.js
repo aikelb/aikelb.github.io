@@ -1,4 +1,5 @@
 export default {
+    lang: 'en',
     layout: 'page',
     tags: '_pages',
     permalink: function(data) {

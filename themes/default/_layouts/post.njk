@@ -7,9 +7,9 @@ layout: base
         <h1 class="entry-title">{{title}}</h1>
         <ul class="meta">
             <li class="meta-date">
-                <time class="entry-date published" datatime="{{ date | dateToRfc3339 }}">{{ date | formatDate }}</time>
+                <time class="entry-date published" datatime="{{ page.date | dateToRfc3339 }}">{{ page.date | formatdate }}</time>
             </li>
-            {%- if not slides %}<li class="meta-reading-time">{{ content | readingTime }}</li>{% endif %}
+            {%- if not slides %}<li class="meta-reading-time">{{ content | readingtime }}</li>{% endif %}
             {%- for tag in tags | filterPrivateTags %}
 	        {%- set tagUrl %}/tag/{{ tag | slugify }}/{% endset %}
 	        <li class="meta-tag"><a href="{{ tagUrl }}">{{ tag }}</a>{%- if not loop.last %}, {% endif %}</li>

@@ -1,0 +1,20 @@
+{
+	"posts": {
+		"prefix": "writing",
+		"protected": true,
+		"searchable": false,
+		"feed": true,
+		"layout": "post",
+		"locales": {
+			"en": "writing"
+		}
+	},
+	"pages": {
+		"label": "Pages",
+		"protected": true,
+		"searchable": false,
+		"feed": false,
+		"layout": "page",
+		"locales": {}
+	}
+}

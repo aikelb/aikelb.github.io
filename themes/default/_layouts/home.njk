@@ -151,7 +151,7 @@ layout: base
         <span class="section-index">[02 &middot; Notebook]</span>
     </header>
     <div class="posts-list">
-        {%- set latestPosts = collections._posts | sortBy('date', true) %}
+        {%- set latestPosts = collections._posts | sortby('date', true) %}
         {%- for post in latestPosts %}
         {%- if loop.index0 < 6 %}
         <a href="{{ post.url }}" class="post-row">
