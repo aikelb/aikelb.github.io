@@ -19,4 +19,4 @@ I also **teach**. Lectured on game programming at the University of Las Palmas f
   <span class="section-index">[02 &middot; This site]</span>
 </div>
 
-Built with [11ty](https://www.11ty.dev/), set in Geist and JetBrains Mono. The drifting dots in the background are something I tweak when I'm supposed to be doing actual work. No tracking, no comments, no cookies. Just HTML and a bit of weather data from an API. And AI, a lot of AI.
+Built with [11ty](https://www.11ty.dev/), set in Geist and JetBrains Mono. The drifting dots in the background are something I tweak when I'm supposed to be doing actual work. No ads, no comments, no cookies, just an anonymous view count. The rest is HTML and a bit of weather data from an API. And AI, a lot of AI.
