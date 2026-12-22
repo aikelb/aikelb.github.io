@@ -9,8 +9,8 @@ Built with [Eleventy](https://www.11ty.dev/) on [Bun](https://bun.sh/), based on
 | Piece | Version / notes |
 |---|---|
 | Package manager / runtime | Bun `1.4.4` (`packageManager` + `engines` in `package.json`) |
-| Static site generator | `@11ty/eleventy` `4.0.0-alpha.12` (pinned exactly) |
-| Theme engine | `elva-plugin` `^1.0.1` (virtual templates, filters, image/CSS/JS handling) |
+| Static site generator | `@11ty/eleventy` `4.0.0-alpha.13` (pinned exactly) |
+| Theme engine | `elva-plugin` `^1.0.4` (virtual templates, filters, image/CSS/JS handling) |
 | Frontend | Alpine.js + `@alpinejs/intersect`, local `themes/default` theme |
 | Tests | Vitest (`bun run test`), site check (`bun run test:site`) |
 | Hosting | GitHub Pages, custom domain in `CNAME` |
@@ -93,7 +93,7 @@ Use the same `URL` for the build and `test:site` — both default to `http://loc
 - **Settings**: site-wide config (author profiles, manifest colours/categories, `theme`, `toc`, enabled `templates` — currently `robots`, `sitemap`, `manifest`, `blogroll`, `feed` — and enabled `plugins`) lives in `content/_data/settings.json`. Photon CDN support exists via the plugin's `cdnify` filter but is off (`"cdn": false`).
 - **Front Matter CMS** (optional): open the folder in VS Code/VSCodium with the Front Matter extension; preview host is `http://localhost:8080`.
 
-Security overrides pinned in `package.json` (`css-what`, `handlebars`, `undici`, `ws`) keep `bun audit` clean — `css-what@8.1.0` is still needed by the plugin's cheerio chain.
+Security overrides pinned in `package.json` (`css-what`, `parse5`, `semver`, `handlebars`, `undici`, `ws`) keep `bun audit` clean — `css-what@8.1.0` is still needed by the plugin's cheerio chain.
 
 ## CI & deployment
 
