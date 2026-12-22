@@ -36,5 +36,11 @@ for (const url of new Set([...sitemapUrls, ...feed.items.map(item => item.url)])
     const file = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
     await access(path.join(output, file));
 }
+for (const item of feed.items) {
+    const post = cheerio.load(await read(`${new URL(item.url).pathname}index.html`));
+    assert.equal(post('.updoot[data-key="like"]').length, 1, `Missing Updoot: ${item.url}`);
+}
+assert.equal(html('.updoot').length, 0, 'Updoots belong on notes only');
+assert.equal(html('footer a[aria-label="RSS feed"]').attr('href'), '/feed/feed.xml');
 assert.equal((await read('_redirects')).trim(), '/* /404.html 404');
 console.log(`Site output verified: English metadata, feeds and ${feed.items.length} post URLs.`);

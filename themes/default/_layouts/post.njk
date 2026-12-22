@@ -26,4 +26,11 @@ layout: base
     </div>
     <a class="slides-open" href="{{ slides }}" target="_blank" rel="noopener">Open slides in full screen ↗</a>
     {%- endif %}
+    {#- Updoot (NeatStats). Hidden until the script is ready; data-key stays fixed so icons can change without losing counts. #}
+    {%- set likeEmoji = "☕️" if tool == "v60" else ("🎮" if tool == "gamefeel" else "❤️") %}
+    <div class="note-like{% if tool %} note-like--{{ tool }}{% endif %}">
+        <span class="note-like-label">Enjoyed this?</span>
+        <span class="updoot" data-emoji="{{ likeEmoji }}" data-key="like"></span>
+    </div>
+    <script src="https://neatstats.net/updoot.js?nostyle" defer></script>
 </article>
