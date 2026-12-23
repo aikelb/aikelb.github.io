@@ -13,18 +13,12 @@ excludeFromSitemap: true
 	"categories": {{ settings.manifest.categories | unique | dump | safe }},
 	"orientation": "{{ settings.manifest.orientation }}",
 	"scope": "{{ '/' | htmlBaseUrl(settings.url) }}",
-	"id": "/?v={% version %}",
+	"id": "/",
 	"start_url": "{{ '/' | locale_url | htmlBaseUrl(settings.url) }}",
 	"theme_color": "{{ settings.manifest.themeColor }}",
 	"background_color": "{{ settings.manifest.backgroundColor }}",
 	"display": "{{ settings.manifest.display }}",
 	"icons": [
-		{
-			"src": "{{ '/assets/img/icon.svg' | htmlBaseUrl(settings.url) }}",
-			"type": "image/svg+xml",
-			"sizes": "any",
-			"purpose": "any maskable"
-		},
 		{
 			"src": "{{ '/assets/img/icon-192.png' | htmlBaseUrl(settings.url) }}",
 			"type": "image/png",
