@@ -41,6 +41,8 @@
     /* ── Decorative ────────────────── */
     --highlight:      #E5E2D8;
     --code-bg:        #EDEAE3;
+    --scene-bg:       #DCDFD3;  /* backdrop for the cat illustrations */
+    --scene-ground:   #D0D4C6;
 
     /* ── Shadows ───────────────────── */
     --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.03);
@@ -119,6 +121,8 @@
 
     --highlight:      #0f766e1f;
     --code-bg:        #1e2220;
+    --scene-bg:       #829e95;  /* mid-tone on purpose: the black cat needs contrast */
+    --scene-ground:   #769289;
 
     --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.6);
     --shadow-md:      0 2px 8px rgba(0, 0, 0, 0.66);

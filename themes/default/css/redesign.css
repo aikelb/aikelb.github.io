@@ -351,12 +351,6 @@ a:hover { color: var(--accent); }
     border-color: var(--card-border-hover);
 }
 
-/* environment card manages its own layered background */
-.metadata-card--environment,
-.metadata-card--environment:hover {
-    background: none;
-}
-
 .metadata-card--observation {
     position: relative;
     border-color: var(--border);
@@ -443,102 +437,45 @@ a:hover { color: var(--accent); }
     max-width: 280px;
 }
 
-/* ── Environment card (full-bleed image) ── */
+/* ── Environment card (cat illustrations) ── */
 
-.metadata-card--environment::after {
-    content: "";
-    pointer-events: none;
-    z-index: 2;
-    background:
-        linear-gradient(to top,
-            rgba(0,0,0,.82) 0%,
-            rgba(0,0,0,.55) 35%,
-            rgba(0,0,0,.15) 65%,
-            transparent 100%),
-        linear-gradient(to bottom,
-            rgba(0,0,0,.6) 0%,
-            rgba(0,0,0,.1) 40%,
-            transparent 70%);
-    position: absolute;
-    inset: 0;
+.metadata-card--environment {
+    cursor: default;
+    overflow: hidden;
 }
 
-.metadata-card--environment::before {
-    content: "";
-    pointer-events: none;
-    z-index: 1;
-    position: absolute;
-    inset: 0;
-    /* moss/teal duotone wash so the warm illustration sits in the palette;
-       kept light so the orange fur doesn't turn muddy under the color blend */
-    background: var(--primary);
-    opacity: .30;
-    mix-blend-mode: color;
-    transition: opacity var(--duration-base) var(--ease-out);
-    border-radius: var(--radius-lg);
-}
-
-[data-theme="light"] .metadata-card--environment::before {
-    opacity: .24;
-}
-
-.metadata-card-bg {
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    transform-origin: center;
-    position: absolute;
-    inset: 0;
+/* The artwork is transparent, so the backdrop follows the theme. Text stays
+   outside the scene and the image is contained: no cat is cropped or covered. */
+.metadata-card-scene {
+    display: block;
+    aspect-ratio: 9 / 4;
+    max-height: 240px;
+    margin: 0 calc(var(--space-m) * -1);
+    padding: var(--space-2xs) var(--space-s);
+    overflow: hidden;
+    background: linear-gradient(to bottom, var(--scene-bg) 74%, var(--scene-ground) 82%);
 }
 
 /* Specificity (0,3,0) beats defer.css's [loading="lazy"].elva-loaded at (0,2,0) */
 .metadata-card.metadata-card--environment .metadata-card-bg {
-    filter: grayscale(55%) brightness(.86) contrast(1);
-    transition: transform var(--duration-slow) var(--ease-spring),
-                filter var(--duration-slow) var(--ease-out);
-}
-
-.metadata-card--environment {
-    padding: var(--space-m);
-    border-radius: var(--radius-lg);
-    min-height: 200px;
-    cursor: default;
-    background: none;
-    flex-direction: column;
-    display: flex;
-    position: relative;
-    overflow: hidden;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: center bottom;
+    transition: transform var(--duration-slow) var(--ease-spring);
 }
 
 .metadata-card.metadata-card--environment:hover .metadata-card-bg {
-    filter: grayscale(10%) brightness(.98) contrast(1.02);
-    transform: scale(1.04);
-}
-
-.metadata-card--environment:hover::before {
-    opacity: .08;
-}
-
-.metadata-card--environment .metadata-card-header,
-.metadata-card--environment .metadata-card-sub {
-    z-index: 3;
-    color: #fff;
-    position: relative;
-}
-
-.metadata-card--environment .metadata-card-header {
-    text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.6);
+    transform: scale(1.03);
 }
 
 .metadata-card--environment .metadata-card-sub {
-    z-index: 3;
     font-size: var(--text-xs);
-    color: rgba(255,255,255,.95);
-    text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.6);
-    margin-top: auto;
+    color: var(--text-secondary);
     line-height: 1.4;
-    position: relative;
+    text-wrap: pretty;
 }
 
 .metadata-grid {
@@ -701,6 +638,9 @@ a:hover { color: var(--accent); }
 @media (max-width: 820px) {
     .metadata-grid {
         grid-template-columns: 1fr;
+    }
+    .metadata-card--wide {
+        grid-column: auto;
     }
     .metadata-card--portrait {
         max-width: none;
@@ -1617,6 +1557,7 @@ html.is-leaving .main-content {
     .bento-box:hover { border-color: var(--border); }
     .work-entry--current .work-entry-dot { animation: none; }
     .metadata-card:hover { transform: none; }
+    .metadata-card.metadata-card--environment:hover .metadata-card-bg { transform: none; }
     .work-entry-head:hover { transform: none; }
     html { scroll-behavior: auto; }
 }
